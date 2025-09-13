@@ -7,7 +7,7 @@ interface ProductFormProps {
   onClose: () => void;
 }
 
-const defaultState: IProductRowData = { name: '', article: '', price: 0, quantity: 0 };
+const defaultState: IProductRowData = { name: '', article: '', price: '', quantity: '' };
 
 const ProductForm: React.FC<ProductFormProps> = ({ initial, onSubmit, onClose }) => {
   const [form, setForm] = useState<IProductRowData>(initial || defaultState);
@@ -17,15 +17,15 @@ const ProductForm: React.FC<ProductFormProps> = ({ initial, onSubmit, onClose })
     const errs: typeof errors = {};
     if (!form.name.trim()) errs.name = 'Название обязательно';
     if (!form.article.trim()) errs.article = 'Артикул обязателен';
-    if (form.price < 0) errs.price = 'Цена не может быть отрицательной';
-    if (form.quantity < 0) errs.quantity = 'Количество не может быть отрицательным';
+    if (typeof(form.price) === 'number' && form.price < 0) errs.price = 'Цена не может быть отрицательной';
+    if (typeof(form.quantity) === 'number' && form.quantity < 0) errs.quantity = 'Количество не может быть отрицательным';
     if (form.price === 0) errs.price = 'Цена обязательна';
     return errs;
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-    setForm(f => ({ ...f, [name]: name === 'price' || name === 'quantity' ? Number(value) : value }));
+    setForm(f => ({ ...f, [name]: name === 'price' || name === 'quantity' ? value === '' ? '' : Number(value) : value }));
   };
 
   const handleSubmit = (e: React.FormEvent) => {

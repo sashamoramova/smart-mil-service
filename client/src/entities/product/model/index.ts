@@ -1,8 +1,8 @@
 export interface IProductRowData {
   article: string;
   name: string;
-  price: number;
-  quantity: number;
+  price: number | string; // исправлено: может быть числом или пустой строкой
+  quantity: number | string; // исправлено: может быть числом или пустой строкой
 }
 
 export interface IProduct extends IProductRowData {
