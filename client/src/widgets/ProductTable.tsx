@@ -1,12 +1,13 @@
-import React, { useState } from 'react';
-import type { ProductArrayType, IProduct, IProductRowData } from '../entities/product/model';
-import ProductForm from './ProductForm';
-import { ProductApi } from '../entities/product/api/api';
-
-
+import React, { useState } from "react";
+import type {
+  ProductArrayType,
+  IProduct,
+  IProductRowData,
+} from "../entities/product/model";
+import ProductForm from "./ProductForm";
+import { ProductApi } from "../entities/product/api/api";
 
 const PAGE_SIZE = 3;
-
 
 const ProductTable: React.FC = () => {
   const [products, setProducts] = useState<ProductArrayType>([]);
@@ -20,16 +21,16 @@ const ProductTable: React.FC = () => {
     setLoading(true);
     setError(null);
     ProductApi.getProducts()
-      .then(res => {
+      .then((res) => {
         setProducts(res.data);
         setLoading(false);
       })
-      .catch(e => {
-        console.log('Ошибка при загрузке товаров:', e);
+      .catch((e) => {
+        console.log("Ошибка при загрузке товаров:", e);
         if (e.response) {
-          console.log('Ответ сервера:', e.response);
+          console.log("Ответ сервера:", e.response);
         }
-        setError('Ошибка загрузки товаров');
+        setError("Ошибка загрузки товаров");
         setLoading(false);
       });
   }, []);
@@ -40,9 +41,9 @@ const ProductTable: React.FC = () => {
   const handleDelete = async (id: number) => {
     try {
       await ProductApi.deleteProduct(id);
-      setProducts(products.filter(p => p.id !== id));
+      setProducts(products.filter((p) => p.id !== id));
     } catch (error) {
-      alert('Ошибка при удалении товара!');
+      alert("Ошибка при удалении товара!");
       // Можно добавить обработку ошибки
     }
   };
@@ -61,25 +62,28 @@ const ProductTable: React.FC = () => {
     if (editProduct) {
       try {
         const updated = await ProductApi.updateProduct(editProduct.id, data);
-        setProducts(products.map(p => p.id === editProduct.id ? updated : p)); // исправлено!
+        setProducts(
+          products.map((p) => (p.id === editProduct.id ? updated : p))
+        ); // исправлено!
       } catch (error) {
-        alert('Ошибка при обновлении товара!');
+        alert("Ошибка при обновлении товара!");
       }
     } else {
       try {
         const created = await ProductApi.createProduct(data);
         setProducts([...products, created]);
       } catch (error) {
-        alert('Ошибка при добавлении товара!');
+        alert("Ошибка при добавлении товара!");
       }
     }
     setShowForm(false);
     setEditProduct(null);
   };
 
-
   if (loading) {
-    return <div className="p-8 text-center text-gray-500">Загрузка товаров...</div>;
+    return (
+      <div className="p-8 text-center text-gray-500">Загрузка товаров...</div>
+    );
   }
 
   return (
@@ -114,24 +118,43 @@ const ProductTable: React.FC = () => {
               <tbody className="divide-y divide-gray-200">
                 {error ? (
                   <tr>
-                    <td colSpan={6} className="px-6 py-8 text-center text-red-500 text-sm">
+                    <td
+                      colSpan={6}
+                      className="px-6 py-8 text-center text-red-500 text-sm"
+                    >
                       {error}
                     </td>
                   </tr>
                 ) : paginated.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="px-6 py-8 text-center text-gray-400 text-sm">
+                    <td
+                      colSpan={6}
+                      className="px-6 py-8 text-center text-gray-400 text-sm"
+                    >
                       Нет товаров
                     </td>
                   </tr>
                 ) : (
                   paginated.map((product) => (
-                    <tr key={product.id} className="hover:bg-gray-50 transition-colors">
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{product.id}</td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{product.name}</td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-blue-600 font-medium">{product.article}</td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{product.price} ₽</td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{product.quantity}</td>
+                    <tr
+                      key={product.id}
+                      className="hover:bg-gray-50 transition-colors"
+                    >
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                        {product.id}
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                        {product.name}
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-blue-600 font-medium">
+                        {product.article}
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                        {product.price} ₽
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                        {product.quantity}
+                      </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
                         <div className="flex space-x-2">
                           <button
@@ -139,17 +162,39 @@ const ProductTable: React.FC = () => {
                             title="Редактировать"
                             onClick={() => handleEdit(product)}
                           >
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-4 h-4">
-                              <path strokeLinecap="round" strokeLinejoin="round" d="M16.862 4.487a2.1 2.1 0 1 1 2.97 2.97L7.5 19.79l-4 1 1-4 14.362-14.303z" />
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              fill="none"
+                              viewBox="0 0 24 24"
+                              strokeWidth={1.5}
+                              stroke="currentColor"
+                              className="w-4 h-4"
+                            >
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                d="M16.862 4.487a2.1 2.1 0 1 1 2.97 2.97L7.5 19.79l-4 1 1-4 14.362-14.303z"
+                              />
                             </svg>
                           </button>
-                          <button 
+                          <button
                             className="text-red-500 hover:text-red-700 p-1 rounded"
-                            title="Удалить" 
+                            title="Удалить"
                             onClick={() => handleDelete(product.id)}
                           >
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-4 h-4">
-                              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              fill="none"
+                              viewBox="0 0 24 24"
+                              strokeWidth={1.5}
+                              stroke="currentColor"
+                              className="w-4 h-4"
+                            >
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                d="M6 18L18 6M6 6l12 12"
+                              />
                             </svg>
                           </button>
                         </div>
@@ -165,7 +210,7 @@ const ProductTable: React.FC = () => {
           <div className="px-6 py-4 bg-gray-50 border-t border-gray-200 flex justify-center items-center space-x-4">
             <button
               className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
-              onClick={() => setPage(p => Math.max(1, p - 1))}
+              onClick={() => setPage((p) => Math.max(1, p - 1))}
               disabled={page === 1}
             >
               Назад
@@ -175,19 +220,25 @@ const ProductTable: React.FC = () => {
             </span>
             <button
               className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
-              onClick={() => setPage(p => Math.min(pageCount, p + 1))}
+              onClick={() => setPage((p) => Math.min(pageCount, p + 1))}
               disabled={page === pageCount}
             >
               Вперед
             </button>
           </div>
         </div>
+        {/* <div className="w-full h-20 bg-red-500 bg-opacity-50 flex items-center justify-center text-white font-bold">
+          Тест: красный с прозрачностью 50%
+        </div> */}
 
         {showForm && (
           <ProductForm
             initial={editProduct ?? undefined}
             onSubmit={handleFormSubmit}
-            onClose={() => { setShowForm(false); setEditProduct(null); }}
+            onClose={() => {
+              setShowForm(false);
+              setEditProduct(null);
+            }}
           />
         )}
       </div>
