@@ -3,20 +3,20 @@ require("dotenv").config();
 const express = require("express");
 const morgan = require("morgan");
 const cors = require("cors");
-const { AppDataSource } = require("./data-source"); // импорт готового DataSource
+const { AppDataSource } = require("./data-source"); 
 const indexRouter = require("./routes/index.routes");
-
-const app = express();
-app.use(cors());
-app.use(express.json());
-app.use(morgan("dev"));
+const serverConfig = require("./config/serverConfig");
 
 const PORT = process.env.PORT || 3000;
 
+const app = express();
+
 AppDataSource.initialize()
   .then(() => {
-    console.log("Data Source has been initialized!");
-
+    // console.log("Data Source has been initialized!");
+    
+    serverConfig(app);
+    
     app.use("/api", indexRouter);
 
     app.listen(PORT, () => {

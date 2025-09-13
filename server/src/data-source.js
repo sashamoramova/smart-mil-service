@@ -18,7 +18,6 @@ const AppDataSource = new DataSource({
   password: String(process.env.DB_PASSWORD),
   database: process.env.DB_DATABASE,
   synchronize: true,
-  dropSchema: true, // Добавляем эту опцию для пересоздания схемы
   logging: true,
   ssl: false,
   entities: [productEntity],
