@@ -6,7 +6,6 @@ class ProductService {
     return AppDataSource.getRepository("Product");
   }
 
-  // Получить список товаров с пагинацией
   static async getAll({ page = 1, limit = 10 }) {
     const [data, total] = await this.repo.findAndCount({
       skip: (page - 1) * limit,
@@ -16,14 +15,11 @@ class ProductService {
     return { data, total };
   }
 
-  // Получить товар по id
   static async getById(id) {
     return await this.repo.findOneBy({ id: Number(id) });
   }
 
-  // Создать товар
   static async create({ article, name, price, quantity }) {
-    // Проверка уникальности article
     const exists = await this.repo.findOneBy({ article });
     if (exists) {
       throw new Error("Article must be unique");
@@ -32,12 +28,10 @@ class ProductService {
     return await this.repo.save(product);
   }
 
-  // Обновить товар
   static async update(id, { article, name, price, quantity }) {
     const product = await this.getById(id);
     if (!product) return null;
     if (article && article !== product.article) {
-      // Проверка уникальности article
       const exists = await this.repo.findOneBy({ article });
       if (exists) throw new Error("Article must be unique");
       product.article = article;
@@ -48,7 +42,6 @@ class ProductService {
     return await this.repo.save(product);
   }
 
-  // Удалить товар
   static async delete(id) {
     const product = await this.getById(id);
     if (!product) return null;

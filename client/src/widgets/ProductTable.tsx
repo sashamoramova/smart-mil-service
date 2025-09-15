@@ -44,7 +44,7 @@ const ProductTable: React.FC = () => {
       setProducts(products.filter((p) => p.id !== id));
     } catch (error) {
       alert("Ошибка при удалении товара!");
-      // Можно добавить обработку ошибки
+      
     }
   };
 
@@ -64,7 +64,7 @@ const ProductTable: React.FC = () => {
         const updated = await ProductApi.updateProduct(editProduct.id, data);
         setProducts(
           products.map((p) => (p.id === editProduct.id ? updated : p))
-        ); // исправлено!
+        ); 
       } catch (error) {
         alert("Ошибка при обновлении товара!");
       }
@@ -92,7 +92,7 @@ const ProductTable: React.FC = () => {
         <h1 className="text-2xl font-bold mb-6 text-gray-800">Учет товаров</h1>
 
         <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
-          {/* Заголовок с кнопкой */}
+       
           <div className="px-6 py-4 bg-white border-b border-gray-200 flex justify-between items-center">
             <button
               onClick={handleAdd}
@@ -102,7 +102,7 @@ const ProductTable: React.FC = () => {
             </button>
           </div>
 
-          {/* Таблица */}
+        
           <div className="overflow-x-auto">
             <table className="w-full table-auto">
               <thead className="bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
@@ -206,7 +206,7 @@ const ProductTable: React.FC = () => {
             </table>
           </div>
 
-          {/* Пагинация */}
+         
           <div className="px-6 py-4 bg-gray-50 border-t border-gray-200 flex justify-center items-center space-x-4">
             <button
               className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
@@ -227,9 +227,6 @@ const ProductTable: React.FC = () => {
             </button>
           </div>
         </div>
-        {/* <div className="w-full h-20 bg-red-500 bg-opacity-50 flex items-center justify-center text-white font-bold">
-          Тест: красный с прозрачностью 50%
-        </div> */}
 
         {showForm && (
           <ProductForm

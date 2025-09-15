@@ -1,6 +1,4 @@
 import  ProductTable  from '../widgets/ProductTable'
-import "./App.css";
-// import 'tailwindcss'
 
 function App() {
   return (
