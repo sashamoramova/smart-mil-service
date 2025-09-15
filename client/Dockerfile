@@ -1,5 +1,5 @@
 # Используем официальный образ Node.js
-FROM node:18
+FROM node:20
 
 # Создаем директорию приложения
 WORKDIR /usr/src/app
