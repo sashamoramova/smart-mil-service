@@ -14,7 +14,9 @@
 3. Порядок запуска:
 
 - Клонировать репозиторий
-git clone (repository-url (https/ssh ключ))
+```bash
+git clone <repository-url>
+```
 - Перейти в директорию проекта
 cd (name-repository-direction)
 - Запустить все сервисы
