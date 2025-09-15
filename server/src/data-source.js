@@ -17,7 +17,7 @@ const AppDataSource = new DataSource({
   username: process.env.DB_USERNAME,
   password: String(process.env.DB_PASSWORD),
   database: process.env.DB_DATABASE,
-  synchronize: true,
+  synchronize: false,
   logging: true,
   ssl: false,
   entities: [productEntity],

@@ -1,8 +1,6 @@
 require("dotenv").config();
 
 const express = require("express");
-const morgan = require("morgan");
-const cors = require("cors");
 const { AppDataSource } = require("./data-source");
 const indexRouter = require("./routes/index.routes");
 const serverConfig = require("./config/serverConfig");

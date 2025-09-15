@@ -12,22 +12,27 @@ module.exports = new EntitySchema({
     article: {
       type: 'varchar',
       unique: true,
+      nullable: false,
     },
     name: {
       type: 'varchar',
       nullable: false,
     },
     price: {
-      type: 'float',
+      type: 'decimal',
+      precision: 10,
+      scale: 2,
       nullable: false,
     },
     quantity: {
       type: 'int',
       default: 0,
+      nullable: false,
     },
     createdAt: {
       type: 'timestamp',
-      createDate: true,
+      default: () => 'CURRENT_TIMESTAMP',
+      name: 'created_at'
     },
   },
 });
