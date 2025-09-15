@@ -18,9 +18,13 @@
 git clone <repository-url>
 ```
 - Перейти в директорию проекта
-cd (name-repository-direction)
+```bash
+cd <name-repository-direction>
+```
 - Запустить все сервисы
+```bash
 docker-compose up
+```
 
 4. В файле docker-compose.yml настроены healthchecks и зависимости (depends_on), поэтому сервисы будут запускаться в правильном порядке:
 
